@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arda Akkaya | Otonom Sistemler Teknikeri Adayı</title>
+<meta name="description" content="Arda Akkaya: Otonom Sistemler Teknikerliği öğrencisi. C#, robotik ve makine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF3F6; --card:#FFFFFF; --ink:#10222F; --muted:#4D6272;
+  --teal:#0B7A75; --signal:#FFC400; --line:#C9D6DE; --grid:rgba(16,34,47,.07);
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1B24; --card:#16262F; --ink:#E6EEF3; --muted:#9BB0BF;
+    --teal:#3CCFC6; --signal:#FFC400; --line:#2B414E; --grid:rgba(230,238,243,.06); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1B24; --card:#16262F; --ink:#E6EEF3; --muted:#9BB0BF;
+  --teal:#3CCFC6; --signal:#FFC400; --line:#2B414E; --grid:rgba(230,238,243,.06); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:800 1.2rem var(--head);text-decoration:none;letter-spacing:-.02em}
+.logo i{display:inline-block;width:.7em;height:.7em;background:var(--signal);border-radius:50%;margin-right:.4em;box-shadow:0 0 0 3px var(--ink)}
+nav{display:flex;gap:18px;align-items:center;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.tbtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:20px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding:36px 0 56px}
+.hero h1{font:800 clamp(2.8rem,8vw,5.6rem)/.95 var(--head);letter-spacing:-.04em;margin:0 0 18px}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--teal)}
+.role{font-size:1.15rem;color:var(--muted);max-width:30em;margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:500;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--signal);color:#10222F;box-shadow:4px 4px 0 var(--ink)}
+.btn.main:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--paper)}
+.stage{position:relative;border:2px solid var(--ink);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+canvas{display:block;width:100%;height:340px;touch-action:none;cursor:crosshair}
+.hint{position:absolute;left:12px;bottom:10px;font-size:.78rem;color:var(--muted);background:var(--card);padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
+.readout{position:absolute;right:12px;top:10px;font:500 .78rem var(--body);color:var(--teal);background:var(--card);padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
+section{padding:48px 0;border-top:2px solid var(--ink)}
+h2{font:800 clamp(1.7rem,4vw,2.4rem)/1.1 var(--head);letter-spacing:-.03em;margin:0 0 22px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.about p{margin:0 0 14px;max-width:34em}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-content:start;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:20px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.area{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:22px}
+.area:nth-child(2){border-radius:28px 12px 28px 12px}
+.area:nth-child(3){border-radius:12px 28px 12px 28px}
+.area h3{font:700 1.25rem var(--head);margin:0 0 8px}
+.area p{margin:0;color:var(--muted);font-size:.97rem}
+.area svg{width:44px;height:44px;margin-bottom:10px;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{border:2px solid var(--ink);border-radius:30px;padding:6px 16px;background:var(--card);font-weight:500}
+.chips li:nth-child(3n+1){background:var(--signal);color:#10222F}
+.edu{background:var(--card);border:2px solid var(--ink);border-left-width:10px;border-left-color:var(--teal);border-radius:12px;padding:22px}
+.edu h3{font:700 1.3rem var(--head);margin:0 0 4px}
+.edu p{margin:0;color:var(--muted)}
+.contact p{max-width:34em;margin:0 0 20px}
+footer{padding:28px 0 36px;color:var(--muted);font-size:.9rem;border-top:2px solid var(--ink)}
+@media (max-width:820px){
+  .hero,.about,.areas{grid-template-columns:1fr}
+  nav a.hide{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn.main:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#"><i></i>Arda Akkaya</a>
+    <nav>
+      <a class="hide" href="#hakkimda">Hakkımda</a>
+      <a class="hide" href="#alanlar">Çalışma alanları</a>
+      <a class="hide" href="#egitim">Eğitim</a>
+      <a href="#iletisim">İletişim</a>
+      <button class="tbtn" id="theme" type="button" aria-label="Temayı değiştir">Tema</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1><span>Arda</span><span>Akkaya</span></h1>
+        <p class="role">19 yaşındayım, Otonom Sistemler Teknikerliği okuyorum. C# ile yazılım geliştiriyor, robotik ve makine derslerinde kendi kendine hareket eden sistemlerin nasıl çalıştığını öğreniyorum.</p>
+        <div class="btns">
+          <a class="btn main" href="#iletisim">Bana ulaş</a>
+          <a class="btn alt" href="#alanlar">Ne yapıyorum?</a>
+        </div>
+      </div>
+      <div class="stage">
+        <canvas id="cv" aria-label="Engellerden kaçınarak imlecini takip eden küçük bir otonom robot simülasyonu"></canvas>
+        <div class="readout" id="ro">sensör: 7 ışın</div>
+        <div class="hint">Robotu yönlendirmek için imleci gezdir, engel eklemek için tıkla</div>
+      </div>
+    </div>
+
+    <section id="hakkimda">
+      <h2>Hakkımda</h2>
+      <div class="about">
+        <div>
+          <p>Otonom sistemler, yazılımın fiziksel dünyayla buluştuğu yer. Bu yüzden hem kod yazmayı hem de makinelerin mekanik tarafını öğrenmeyi önemsiyorum.</p>
+          <p>C# ile yazılım geliştiriyorum. Derslerimde robotik ve makine konularını işliyorum, öğrendiklerimi bir araya getirerek çalışan sistemler kurmayı hedefliyorum.</p>
+        </div>
+        <dl class="facts">
+          <dt>Ad</dt><dd>Arda Akkaya</dd>
+          <dt>Yaş</dt><dd>19</dd>
+          <dt>Bölüm</dt><dd>Otonom Sistemler Teknikerliği</dd>
+          <dt>Dil</dt><dd>C#</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="alanlar">
+      <h2>Çalışma alanlarım</h2>
+      <div class="areas">
+        <article class="area">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 14 8 24l9 10M31 14l9 10-9 10M27 10l-6 28"/></svg>
+          <h3>Yazılım</h3>
+          <p>C# ile programlama. Mantığı kurmak, hataları ayıklamak ve düzenli kod yazmak üzerine çalışıyorum.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="22" rx="4"/><circle cx="19" cy="25" r="3"/><circle cx="29" cy="25" r="3"/><path d="M24 14V8M21 8h6M6 24v4M42 24v4"/></svg>
+          <h3>Robotik</h3>
+          <p>Robotların sensörlerle çevreyi algılayıp karar vermesini ve hareket etmesini öğreniyorum.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg>
+          <h3>Makine</h3>
+          <p>Makine derslerinde sistemlerin mekanik yapısını ve parçaların birlikte nasıl çalıştığını inceliyorum.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="yetenekler">
+      <h2>Bildiklerim</h2>
+      <ul class="chips">
+        <li>C#</li><li>Robotik</li><li>Makine</li><li>Otonom sistemler</li><li>Problem çözme</li><li>Sürekli öğrenme</li>
+      </ul>
+    </section>
+
+    <section id="egitim">
+      <h2>Eğitim</h2>
+      <div class="edu">
+        <h3>Otonom Sistemler Teknikerliği</h3>
+        <p>Öğrenci. Robotik ve makine dersleri alıyorum.</p>
+      </div>
+    </section>
+
+    <section id="iletisim" class="contact">
+      <h2>İletişim</h2>
+      <p>Proje, staj ya da sohbet için yazabilirsin.</p>
+      <div class="btns">
+        <a class="btn main" href="mailto:arda61387@gmail.com">arda61387@gmail.com</a>
+        <!-- GitHub / LinkedIn bağlantılarını istersen ekle -->
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Arda Akkaya</footer>
+</div>
+
+<script>
+(function(){
+  // Tema
+  var root=document.documentElement,tb=document.getElementById('theme');
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s);}catch(e){}
+  tb.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+    var n=dark?'light':'dark';root.setAttribute('data-theme',n);
+    try{localStorage.setItem('theme',n);}catch(e){}
+  });
+
+  // Robot simülasyonu
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),ro=document.getElementById('ro');
+  var W,H,dpr=Math.min(devicePixelRatio||1,2);
+  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  size();addEventListener('resize',size);
+  var obs=[{x:.3,y:.3,r:26},{x:.7,y:.65,r:32},{x:.45,y:.75,r:20}].map(function(o){return{x:o.x*W,y:o.y*W/W*1,r:o.r}});
+  obs=[{x:W*.3,y:H*.3,r:26},{x:W*.7,y:H*.62,r:32},{x:W*.42,y:H*.78,r:20}];
+  var bot={x:W*.15,y:H*.5,a:0},tgt={x:W*.85,y:H*.4},idle=0,t0=0;
+  var RAYS=7,SPREAD=Math.PI*.9,RANGE=110;
+  function col(n){return getComputedStyle(root).getPropertyValue(n).trim();}
+  function ray(a){
+    var d=RANGE,step=4;
+    for(var l=step;l<RANGE;l+=step){
+      var px=bot.x+Math.cos(a)*l,py=bot.y+Math.sin(a)*l;
+      if(px<0||py<0||px>W||py>H){return l;}
+      for(var i=0;i<obs.length;i++){var o=obs[i],dx=px-o.x,dy=py-o.y;if(dx*dx+dy*dy<o.r*o.r)return l;}
+    }
+    return d;
+  }
+  function pt(e){var r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return{x:p.clientX-r.left,y:p.clientY-r.top};}
+  cv.addEventListener('pointermove',function(e){tgt=pt(e);idle=0;});
+  cv.addEventListener('pointerdown',function(e){
+    var p=pt(e);tgt=p;idle=0;
+    if(obs.length>=8)obs.shift();
+    obs.push({x:p.x,y:p.y,r:14+Math.random()*16});
+  });
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function frame(t){
+    var dt=Math.min((t-t0)/16,3);t0=t;idle+=dt;
+    if(idle>180){tgt={x:W*(.15+.7*Math.random()),y:H*(.15+.7*Math.random())};idle=0;}
+    var want=Math.atan2(tgt.y-bot.y,tgt.x-bot.x),steer=0,rs=[],close=RANGE;
+    for(var i=0;i<RAYS;i++){
+      var off=(i/(RAYS-1)-.5)*SPREAD,a=bot.a+off,l=ray(a);rs.push([a,l]);
+      if(l<close)close=l;
+      steer-=off*Math.pow(1-l/RANGE,2)*1.6;
+    }
+    var diff=Math.atan2(Math.sin(want-bot.a),Math.cos(want-bot.a));
+    bot.a+=(diff*.06+steer*.08)*dt;
+    var dist=Math.hypot(tgt.x-bot.x,tgt.y-bot.y),sp=(dist<12?0:1.6)*(close<40?.5:1);
+    bot.x+=Math.cos(bot.a)*sp*dt;bot.y+=Math.sin(bot.a)*sp*dt;
+    bot.x=Math.max(8,Math.min(W-8,bot.x));bot.y=Math.max(8,Math.min(H-8,bot.y));
+    // çizim
+    var teal=col('--teal'),ink=col('--ink'),sig=col('--signal'),line=col('--line');
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle=line;ctx.lineWidth=1;
+    for(var gx=0;gx<W;gx+=28){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+    for(var gy=0;gy<H;gy+=28){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+    obs.forEach(function(o){ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fillStyle=ink;ctx.fill();});
+    ctx.beginPath();ctx.arc(tgt.x,tgt.y,9,0,7);ctx.strokeStyle=sig;ctx.lineWidth=3;ctx.stroke();
+    ctx.beginPath();ctx.arc(tgt.x,tgt.y,2.5,0,7);ctx.fillStyle=sig;ctx.fill();
+    rs.forEach(function(r){
+      var hit=r[1]<RANGE;
+      ctx.beginPath();ctx.moveTo(bot.x,bot.y);ctx.lineTo(bot.x+Math.cos(r[0])*r[1],bot.y+Math.sin(r[0])*r[1]);
+      ctx.strokeStyle=hit?sig:teal;ctx.globalAlpha=hit?.95:.45;ctx.lineWidth=1.6;ctx.stroke();ctx.globalAlpha=1;
+      if(hit){ctx.beginPath();ctx.arc(bot.x+Math.cos(r[0])*r[1],bot.y+Math.sin(r[0])*r[1],3,0,7);ctx.fillStyle=sig;ctx.fill();}
+    });
+    ctx.save();ctx.translate(bot.x,bot.y);ctx.rotate(bot.a);
+    ctx.fillStyle=teal;ctx.strokeStyle=ink;ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(-11,-9,22,18,4):ctx.rect(-11,-9,22,18);ctx.fill();ctx.stroke();
+    ctx.fillStyle=sig;ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(3,-5);ctx.lineTo(3,5);ctx.fill();
+    ctx.restore();
+    ro.textContent='en yakın engel: '+(close>=RANGE?'yok':Math.round(close)+' px');
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  if(reduce){frame(0);setInterval(function(){frame(performance.now());},120);}
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
